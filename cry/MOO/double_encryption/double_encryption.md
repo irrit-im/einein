@@ -1,0 +1,11 @@
+- notation: capital letters = lowercase^key
+- xor(A,B) = xor(a,b)
+- this means that knowing one bit decides all corresponding bits in the other messages
+  - based on this, you can guess one char then validate all others.
+  - what if they are all the same in all strings? this doesn't always work
+  - even if they are all different, they differ in a minimum of 6 bytes. is this enough to narrow it down to 1 option?
+    - answer: given 40 letters in ascii encoding - NO. it narrows it down by a lot but there can be more than one.
+
+- questions:
+  - how long is the key? if it's too short, do we repeat it?
+  - how long are the messages?
