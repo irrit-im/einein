@@ -1,11 +1,12 @@
-- notation: capital letters = lowercase^key
-- xor(A,B) = xor(a,b)
-- this means that knowing one bit decides all corresponding bits in the other messages
-  - based on this, you can guess one char then validate all others.
-  - what if they are all the same in all strings? this doesn't always work
-  - even if they are all different, they differ in a minimum of 6 bytes. is this enough to narrow it down to 1 option?
-    - answer: given 40 letters in ascii encoding - NO. it narrows it down by a lot but there can be more than one.
+# Code
 
-- questions:
-  - how long is the key? if it's too short, do we repeat it?
-  - how long are the messages?
+The idea behind the code: if A, B are plaintext words, then `(A^key)^(B^key)=A^B`. This means the knowing one word (or 1 letter) is enough to decrypt all other words at the corresponding index (`B=(A^key)^(B^key)^A`). Since we don't know any word, we can guess a character and test it (see if the other words are valid), and rule out options for keys. The more words we have the better chances this works (statistically), but _there is no guarantee this will work at all_ (oof). This also means that if the length of the messages varies, the final letters in the longer words may not decrypt properly. If there is more that one valid decryption, the code will return one of them.
+
+Fun fact: if all characters are letters there is no way to tell apart uppercase and lowercase using this method (they start in an offset of 32 in the ascii table to they differ in exactly one bit)
+
+# Syntax (ignore this unless you're me)
+
+- `str` -> `bytes`: `s.encode("ascii")`
+- `int` -> `bytes`: `int.to_bytes()`
+- iterator over `bytes` generates `int`
+- bytes: `bytes(list[int])` <-> list[int]: `[x for x in bytes]`
